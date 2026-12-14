@@ -1,0 +1,20 @@
+name: build-wasm
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - run: cargo build -p chimera-wasm --release --target wasm32-unknown-unknown
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chimera-wasm
+          path: target/wasm32-unknown-unknown/release/chimera_wasm.wasm
+          if-no-files-found: error
